@@ -54,7 +54,8 @@ function iconize(root=document.body){
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode()){const n=walker.currentNode;if(n.parentElement&&!['SCRIPT','STYLE'].includes(n.parentElement.tagName)&&/[👤🧰🎲🕶️📈🏢🚘🏠🪙🛵💻📦🛡️🎨🥤🫧🕹️🎧🧤🏦🎭📜🧑‍🚀☕💎🔔🎯]/u.test(n.nodeValue))nodes.push(n)}
  for(const n of nodes){const parts=n.nodeValue.split(/(👤|🧰|🎲|🕶️|📈|🏢|🚘|🏠|🪙|🛵|💻|📦|🛡️|🎨|🥤|🫧|🕹️|🎧|🧤|🏦|🎭|📜|🧑‍🚀|☕|💎|🔔|🎯)/u);const frag=document.createDocumentFragment();for(const p of parts){if(paths[p]){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.style.cssText='width:1.25em;height:1.25em;vertical-align:-.22em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round';svg.innerHTML=paths[p];frag.append(svg)}else frag.append(document.createTextNode(p))}n.replaceWith(frag)}
 }
-\nconst $=id=>document.getElementById(id),fmt=n=>'₦'+Math.floor(n).toLocaleString('en-US');
+
+const $=id=>document.getElementById(id),fmt=n=>'₦'+Math.floor(n).toLocaleString('en-US');
 const jobs=[['barista','☕','Cafe Barista',850],['courier','📦','Courier',1150],['coder','💻','Junior Developer',1850],['security','🛡️','Night Security',1550],['designer','🎨','Graphic Designer',2100]];
 const biz=[['kiosk','🥤','Corner Kiosk',4500,420],['carwash','🫧','Neon Car Wash',12500,1250],['arcade','🕹️','Retro Arcade',28000,3100],['studio','🎧','Creative Studio',65000,7800]];
 const cars=[['scooter','🛵','City Scooter',2500],['hatch','🚗','Street Hatchback',9500],['coupe','🏎️','Midnight Coupe',32000],['super','🚘','Hyper GT',125000]];
